@@ -22,9 +22,10 @@ try { if (localStorage.getItem("tessel-motion") !== "off" &&
   <p class="family">Drums and samples</p><h1>Tessel Strike</h1><p class="kind">Drum machine</p>
 </div></section>
 <section class="wrap unit">
-  <div class="unitpic"><div class="cycle fade alive" data-every="2600"><img src="img/panel-strike.svg" alt="Tessel Strike, as it comes" class="on"><img src="img/panel-strike-p1.svg" alt="Tessel Strike, as it comes"><img src="img/panel-strike-p2.svg" alt="Tessel Strike, as it comes"><img src="img/panel-strike-p3.svg" alt="Tessel Strike, as it comes"></div>
-  <p class="small">As it comes: the standard panel, with the button names written on by hand. Click to see it larger.
-  <a href="downloads/Tessel-Strike-button-names.pdf">The names to write on, to print (PDF)</a>.</p></div>
+  <div class="unitpic pt" data-panel="std"><div class="cycle fade alive" data-every="2600"><img src="img/panel-strike.svg" data-std="img/panel-strike.svg" data-dlx="img/panel-strike-deluxe.svg" alt="Tessel Strike" class="on"><img src="img/panel-strike-p1.svg" data-std="img/panel-strike-p1.svg" data-dlx="img/panel-strike-p1-deluxe.svg" alt="Tessel Strike"><img src="img/panel-strike-p2.svg" data-std="img/panel-strike-p2.svg" data-dlx="img/panel-strike-p2-deluxe.svg" alt="Tessel Strike"><img src="img/panel-strike-p3.svg" data-std="img/panel-strike-p3.svg" data-dlx="img/panel-strike-p3-deluxe.svg" alt="Tessel Strike"></div>
+  <div class="pt-bar "><div class="pt-switch" role="group" aria-label="Panel"><button type="button" data-v="std" aria-pressed="true">Standard panel</button><button type="button" data-v="dlx" aria-pressed="false">Deluxe panel</button></div><span class="pt-note only-std">As supplied: blank for your own labels, so you can change unit easily.</span><span class="pt-note only-dlx">An optional upgrade: a pack with one printed panel for every type of unit.</span></div>
+  <p class="small">Click the picture to see it larger.
+  <a href="downloads/Tessel-Strike-button-names.pdf">The names to write on the standard panel, to print (PDF)</a>.</p></div>
   <div class="unittext">
     <p class="lead">Strike has six kits, and every drum in them is synthesised from scratch rather than sampled, from booming electronic kicks to an acoustic-style kit, each drum with its own controls. You can mix kits of your own from any of them.</p>
     <ul class="points"><li>Six factory kits: BOOM, PUNCH, SPARK, VELVET, NEON and TIMBER</li><li>Sixteen drum roles on the white keys, the same on every kit</li><li>Each drum's own controls: tune, decay, tone, snap</li><li>32 kits of your own, any drum from any kit on any key</li><li>Accents from Step</li></ul>
@@ -50,6 +51,16 @@ document.querySelectorAll(".unitpic img").forEach(img => img.addEventListener("c
 }));
 box.addEventListener("click", () => box.classList.remove("open"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+
+// Standard or deluxe panel: each switch changes the pictures in its own .pt box (owner, 6 Dec 2026).
+document.querySelectorAll(".pt").forEach(scope => {
+  const set = v => {
+    scope.dataset.panel = v;
+    scope.querySelectorAll("img[data-std]").forEach(img => img.src = img.dataset[v]);
+    scope.querySelectorAll(".pt-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  };
+  scope.querySelectorAll(".pt-switch button").forEach(b => b.addEventListener("click", () => set(b.dataset.v)));
+});
 
 // Sections fade up as they come into view. The page scrolls normally: nothing holds the wheel.
 const root = document.documentElement;

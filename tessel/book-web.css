@@ -70,6 +70,7 @@ body.web-quick .page{width:auto;max-width:var(--book-width);min-height:0;margin:
   break-after:auto;font-size:var(--book-text)}
 body.web-quick .page + .page{border-top:1px solid var(--rule)}
 body.web-quick .folio{display:none}
+body.web-quick .sign-off{position:static;margin-top:32px}   /* (on paper it's pinned to the page's foot; here it follows the text) */
 body.web-quick h2{font-size:1.9rem;padding-bottom:6px;margin-bottom:14px}
 body.web-quick h3{font-size:1.2rem;margin:22px 0 6px}
 body.web-quick p, body.web-quick li{margin-bottom:.6em}

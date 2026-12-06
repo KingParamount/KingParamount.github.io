@@ -22,9 +22,10 @@ try { if (localStorage.getItem("tessel-motion") !== "off" &&
   <p class="family">Synths</p><h1>Tessel Ember</h1><p class="kind">Six-voice synth for chords and pads</p>
 </div></section>
 <section class="wrap unit">
-  <div class="unitpic"><div class="cycle fade alive" data-every="2600"><img src="img/panel-ember.svg" alt="Tessel Ember, as it comes" class="on"><img src="img/panel-ember-p1.svg" alt="Tessel Ember, as it comes"><img src="img/panel-ember-p2.svg" alt="Tessel Ember, as it comes"><img src="img/panel-ember-p3.svg" alt="Tessel Ember, as it comes"></div>
-  <p class="small">As it comes: the standard panel, with the button names written on by hand. Click to see it larger.
-  <a href="downloads/Tessel-Ember-button-names.pdf">The names to write on, to print (PDF)</a>.</p></div>
+  <div class="unitpic pt" data-panel="std"><div class="cycle fade alive" data-every="2600"><img src="img/panel-ember.svg" data-std="img/panel-ember.svg" data-dlx="img/panel-ember-deluxe.svg" alt="Tessel Ember" class="on"><img src="img/panel-ember-p1.svg" data-std="img/panel-ember-p1.svg" data-dlx="img/panel-ember-p1-deluxe.svg" alt="Tessel Ember"><img src="img/panel-ember-p2.svg" data-std="img/panel-ember-p2.svg" data-dlx="img/panel-ember-p2-deluxe.svg" alt="Tessel Ember"><img src="img/panel-ember-p3.svg" data-std="img/panel-ember-p3.svg" data-dlx="img/panel-ember-p3-deluxe.svg" alt="Tessel Ember"></div>
+  <div class="pt-bar "><div class="pt-switch" role="group" aria-label="Panel"><button type="button" data-v="std" aria-pressed="true">Standard panel</button><button type="button" data-v="dlx" aria-pressed="false">Deluxe panel</button></div><span class="pt-note only-std">As supplied: blank for your own labels, so you can change unit easily.</span><span class="pt-note only-dlx">An optional upgrade: a pack with one printed panel for every type of unit.</span></div>
+  <p class="small">Click the picture to see it larger.
+  <a href="downloads/Tessel-Ember-button-names.pdf">The names to write on the standard panel, to print (PDF)</a>.</p></div>
   <div class="unittext">
     <p class="lead">Ember is a warm, simple polysynth, with one oscillator per voice plus a sub and noise, a smooth filter, one envelope and a lush chorus that makes chords shimmer. It's quick to learn, and it's hard to make it sound bad.</p>
     <ul class="points"><li>Six voices: chords and pads</li><li>Saw, pulse with its own width, sub-oscillator and noise</li><li>A four-pole filter and a high-pass filter</li><li>Two kinds of chorus, alone or together</li><li>16 factory sounds; four banks of your own</li></ul>
@@ -50,6 +51,16 @@ document.querySelectorAll(".unitpic img").forEach(img => img.addEventListener("c
 }));
 box.addEventListener("click", () => box.classList.remove("open"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+
+// Standard or deluxe panel: each switch changes the pictures in its own .pt box (owner, 6 Dec 2026).
+document.querySelectorAll(".pt").forEach(scope => {
+  const set = v => {
+    scope.dataset.panel = v;
+    scope.querySelectorAll("img[data-std]").forEach(img => img.src = img.dataset[v]);
+    scope.querySelectorAll(".pt-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  };
+  scope.querySelectorAll(".pt-switch button").forEach(b => b.addEventListener("click", () => set(b.dataset.v)));
+});
 
 // Sections fade up as they come into view. The page scrolls normally: nothing holds the wheel.
 const root = document.documentElement;

@@ -24,11 +24,11 @@ try { if (localStorage.getItem("tessel-motion") !== "off" &&
       <table>
         <tr><td>USB-C</td><td>Power in, from a USB-C supply or power bank. Plugged into a computer, it's also a USB MIDI device, and the way firmware updates come in.</td></tr>
         <tr><td>microSD</td><td>For more samples, backups of everything you've made, and loading sound banks.</td></tr>
-        <tr><td>MIDI IN</td><td>From a keyboard with a 3.5&nbsp;mm MIDI out, or a five-pin one through a Type&nbsp;A adapter. Each unit has its own channel, set automatically; or let MIDI follow the unit you last touched.</td></tr>
-        <tr><td>MIDI OUT</td><td>Step's notes and clock, to other instruments or a computer.</td></tr>
+        <tr><td>LINE/MIC IN</td><td>Sound in, for sampling and effects, and a small microphone built in.</td></tr>
         <tr><td>PHONES</td><td>Headphones, with their own volume wheel.</td></tr>
         <tr><td>LINE OUT</td><td>Full level, to speakers, a mixer or an audio interface.</td></tr>
-        <tr><td>LINE/MIC IN</td><td>Sound in, for sampling and effects, and a small microphone built in.</td></tr>
+        <tr><td>MIDI IN</td><td>From a keyboard with a 3.5&nbsp;mm MIDI out, or a five-pin one through a Type&nbsp;A adapter. Each unit has its own channel, set automatically; or let MIDI follow the unit you last touched.</td></tr>
+        <tr><td>MIDI OUT</td><td>Step's notes and clock, to other instruments or a computer.</td></tr>
       </table>
       <h3>No screen, no buttons</h3>
       <p>The Root is set from any unit's SETUP button. It keeps the firmware for every kind of unit, and every sound, kit and song you make, so a unit can change what it is and find your work waiting when it changes back.</p>
@@ -51,6 +51,16 @@ document.querySelectorAll(".unitpic img").forEach(img => img.addEventListener("c
 }));
 box.addEventListener("click", () => box.classList.remove("open"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+
+// Standard or deluxe panel: each switch changes the pictures in its own .pt box (owner, 6 Dec 2026).
+document.querySelectorAll(".pt").forEach(scope => {
+  const set = v => {
+    scope.dataset.panel = v;
+    scope.querySelectorAll("img[data-std]").forEach(img => img.src = img.dataset[v]);
+    scope.querySelectorAll(".pt-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  };
+  scope.querySelectorAll(".pt-switch button").forEach(b => b.addEventListener("click", () => set(b.dataset.v)));
+});
 
 // Sections fade up as they come into view. The page scrolls normally: nothing holds the wheel.
 const root = document.documentElement;

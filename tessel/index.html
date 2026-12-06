@@ -21,12 +21,12 @@ try { if (localStorage.getItem("tessel-motion") !== "off" &&
 <section class="hero">
   <h1>TESSEL</h1>
   <p class="tag">A family of small instruments that snap together.</p>
-  <img src="img/chain.png" alt="A Root with Step, Strike, Volt, Glass and Haze joined on">
+  <div class="pt" data-panel="dlx"><img src="img/chain-deluxe.png" data-std="img/chain.png" data-dlx="img/chain-deluxe.png" alt="A Root with Step, Strike, Volt, Glass and Haze joined on"><div class="pt-bar centre"><div class="pt-switch" role="group" aria-label="Panel"><button type="button" data-v="std" aria-pressed="false">Standard panel</button><button type="button" data-v="dlx" aria-pressed="true">Deluxe panel</button></div><span class="pt-note only-std">As supplied: blank for your own labels, so you can change unit easily.</span><span class="pt-note only-dlx">An optional upgrade: a pack with one printed panel for every type of unit.</span></div></div>
 </section>
 
 <section class="band"><div class="wrap rise">
   <div class="unit home-becomes" style="padding-top:0">
-    <div class="unitpic becomes"><div class="cycle fade" data-every="2600"><img src="img/panel-glass.svg" alt="A unit as Tessel Glass"  class="on"><img src="img/panel-volt.svg" alt="A unit as Tessel Volt" ><img src="img/panel-ember.svg" alt="A unit as Tessel Ember" ><img src="img/panel-axis.svg" alt="A unit as Tessel Axis" ><img src="img/panel-strike.svg" alt="A unit as Tessel Strike" ><img src="img/panel-taste.svg" alt="A unit as Tessel Taste" ><img src="img/panel-grit.svg" alt="A unit as Tessel Grit" ><img src="img/panel-haze.svg" alt="A unit as Tessel Haze" ><img src="img/panel-step.svg" alt="A unit as Tessel Step" ><img src="img/panel-pilot.svg" alt="A unit as Tessel Pilot" ></div><p class="cycle-caption"><span class="on"><b>Glass</b> FM synth</span><span><b>Volt</b> Mono synth for bass and lead</span><span><b>Ember</b> Six-voice synth for chords and pads</span><span><b>Axis</b> Vector synth</span><span><b>Strike</b> Drum machine</span><span><b>Taste</b> Sampler</span><span><b>Grit</b> Granular synth</span><span><b>Haze</b> Effects</span><span><b>Step</b> Sequencer</span><span><b>Pilot</b> Controller</span></p></div>
+    <div class="unitpic becomes pt" data-panel="std"><div class="cycle fade" data-every="2600"><img src="img/panel-glass.svg" data-std="img/panel-glass.svg" data-dlx="img/panel-glass-deluxe.svg" alt="A unit as Tessel Glass"  class="on"><img src="img/panel-volt.svg" data-std="img/panel-volt.svg" data-dlx="img/panel-volt-deluxe.svg" alt="A unit as Tessel Volt" ><img src="img/panel-ember.svg" data-std="img/panel-ember.svg" data-dlx="img/panel-ember-deluxe.svg" alt="A unit as Tessel Ember" ><img src="img/panel-axis.svg" data-std="img/panel-axis.svg" data-dlx="img/panel-axis-deluxe.svg" alt="A unit as Tessel Axis" ><img src="img/panel-strike.svg" data-std="img/panel-strike.svg" data-dlx="img/panel-strike-deluxe.svg" alt="A unit as Tessel Strike" ><img src="img/panel-taste.svg" data-std="img/panel-taste.svg" data-dlx="img/panel-taste-deluxe.svg" alt="A unit as Tessel Taste" ><img src="img/panel-grit.svg" data-std="img/panel-grit.svg" data-dlx="img/panel-grit-deluxe.svg" alt="A unit as Tessel Grit" ><img src="img/panel-haze.svg" data-std="img/panel-haze.svg" data-dlx="img/panel-haze-deluxe.svg" alt="A unit as Tessel Haze" ><img src="img/panel-step.svg" data-std="img/panel-step.svg" data-dlx="img/panel-step-deluxe.svg" alt="A unit as Tessel Step" ><img src="img/panel-pilot.svg" data-std="img/panel-pilot.svg" data-dlx="img/panel-pilot-deluxe.svg" alt="A unit as Tessel Pilot" ></div><p class="cycle-caption"><span class="on"><b>Glass</b> FM synth</span><span><b>Volt</b> Mono synth for bass and lead</span><span><b>Ember</b> Six-voice synth for chords and pads</span><span><b>Axis</b> Vector synth</span><span><b>Strike</b> Drum machine</span><span><b>Taste</b> Sampler</span><span><b>Grit</b> Granular synth</span><span><b>Haze</b> Effects</span><span><b>Step</b> Sequencer</span><span><b>Pilot</b> Controller</span></p><div class="pt-bar centre"><div class="pt-switch" role="group" aria-label="Panel"><button type="button" data-v="std" aria-pressed="true">Standard panel</button><button type="button" data-v="dlx" aria-pressed="false">Deluxe panel</button></div><span class="pt-note only-std">As supplied: blank for your own labels, so you can change unit easily.</span><span class="pt-note only-dlx">An optional upgrade: a pack with one printed panel for every type of unit.</span></div></div>
     <div>
       <h2>Every unit can be any of ten instruments</h2>
       <p class="lead">Every Tessel unit is the same hardware, with 27 keys, a colour screen, four encoders and eighteen buttons. What it becomes is up to you: an FM synth, a drum machine, a sampler, a sequencer, an effects unit or one of the others, and you can change your mind as often as you like.</p>
@@ -56,18 +56,6 @@ try { if (localStorage.getItem("tessel-motion") !== "off" &&
   <p style="margin-top:20px"><a class="button" href="learn.html">The books</a></p>
 </div></section>
 
-<section class="band charcoal"><div class="wrap rise">
-  <h2>Deluxe panels</h2>
-  <p>Every unit comes with the standard panel: black, with a white area under the buttons where you write their names on by hand. If you'd like something smarter, deluxe panels, with every name printed, are available as an upgrade, in a colour for each family: blue for the synths, white for the drums and samplers, purple for Step and Pilot, and green for Haze.</p>
-  <div class="wipe pic-wide" style="--wipe:0%">
-    <img src="img/chain.png" alt="A row with the standard panels">
-    <img class="deluxe" src="img/chain-deluxe.png" alt="The same row with deluxe panels">
-    <div class="wipe-bar"><span class="wipe-grip">&#9664;&#9654;</span></div>
-    <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Wipe between the standard and deluxe panels">
-  </div>
-  <p class="wipe-label"><span>&#9664; Standard panels, as every unit comes</span><span>Drag the bar</span><span>Deluxe panels, an optional upgrade &#9654;</span></p>
-</div></section>
-
 <section class="band"><div class="wrap rise" style="text-align:center">
   <h2>Yours to keep</h2>
   <p class="lead">You'll never need an account, a subscription or an app to use a Tessel. Firmware updates are free, and you can change what any unit is as often as you like.</p>
@@ -87,6 +75,16 @@ document.querySelectorAll(".unitpic img").forEach(img => img.addEventListener("c
 }));
 box.addEventListener("click", () => box.classList.remove("open"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+
+// Standard or deluxe panel: each switch changes the pictures in its own .pt box (owner, 6 Dec 2026).
+document.querySelectorAll(".pt").forEach(scope => {
+  const set = v => {
+    scope.dataset.panel = v;
+    scope.querySelectorAll("img[data-std]").forEach(img => img.src = img.dataset[v]);
+    scope.querySelectorAll(".pt-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  };
+  scope.querySelectorAll(".pt-switch button").forEach(b => b.addEventListener("click", () => set(b.dataset.v)));
+});
 
 // Sections fade up as they come into view. The page scrolls normally: nothing holds the wheel.
 const root = document.documentElement;
